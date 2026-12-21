@@ -6,5 +6,5 @@ type userRecord struct {
 }
 
 func (userRecord) TableName() string {
-	return "users"
+	return "users.users"
 }

@@ -18,7 +18,7 @@ func (h *Handler) ListUsers(c *fiber.Ctx) error {
 
 	body := responses.ListUsersResponse{Users: make([]responses.UserResponse, 0, len(users))}
 	for _, u := range users {
-		body.Users = append(body.Users, responses.UserResponse{Name: u.Name})
+		body.Users = append(body.Users, responses.UserResponse{Name: u.DisplayName()})
 	}
 	return c.JSON(body)
 }

@@ -1,0 +1,2 @@
+ALTER TABLE users.users SET SCHEMA public;
+DROP SCHEMA IF EXISTS users;

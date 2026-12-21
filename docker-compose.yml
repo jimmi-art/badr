@@ -15,14 +15,26 @@ services:
       timeout: 5s
       retries: 10
 
-  migrate:
+  migrate-users:
     image: migrate/migrate:v4.18.3
     command:
       - "-path=/migrations"
-      - "-database=postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-badr}?sslmode=disable"
+      - "-database=postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-badr}?sslmode=disable&x-migrations-table=schema_migrations_users"
       - "up"
     volumes:
-      - ./migrations:/migrations:ro
+      - ./migrations/users:/migrations:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  migrate-nicknames:
+    image: migrate/migrate:v4.18.3
+    command:
+      - "-path=/migrations"
+      - "-database=postgres://${DB_USER:-postgres}:${DB_PASSWORD:-postgres}@db:5432/${DB_NAME:-badr}?sslmode=disable&x-migrations-table=schema_migrations_nicknames"
+      - "up"
+    volumes:
+      - ./migrations/nicknames:/migrations:ro
     depends_on:
       db:
         condition: service_healthy
@@ -42,7 +54,9 @@ services:
     ports:
       - "${APP_PORT:-8080}:8080"
     depends_on:
-      migrate:
+      migrate-users:
+        condition: service_completed_successfully
+      migrate-nicknames:
         condition: service_completed_successfully
     restart: unless-stopped
 

@@ -1,0 +1,2 @@
+CREATE SCHEMA IF NOT EXISTS users;
+ALTER TABLE public.users SET SCHEMA users;
